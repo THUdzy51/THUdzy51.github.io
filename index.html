@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>THUdzy51 · 个人主页</title>
+  <meta name="description" content="THUdzy51 的个人主页：关于我、作品展示、文章笔记与联系方式。" />
+  <meta name="theme-color" content="#fafafa" />
+  <meta property="og:title" content="THUdzy51 · 个人主页" />
+  <meta property="og:description" content="用简洁的设计与好奇心，记录值得留下的作品与思考。" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://thudzy51.github.io" />
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+  <link rel="stylesheet" href="./style.css" />
+  <script>
+    // 防止首屏切换深色模式时出现闪烁
+    (function () {
+      try {
+        var saved = localStorage.getItem("thudzy51-theme");
+        var preferDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+        var theme = saved || (preferDark ? "dark" : "light");
+        document.documentElement.setAttribute("data-theme", theme);
+        var meta = document.querySelector('meta[name="theme-color"]');
+        if (meta) meta.setAttribute("content", theme === "dark" ? "#0b0c0e" : "#fafafa");
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">跳到正文</a>
+
+  <!-- 顶部导航栏 -->
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a class="brand" href="#top" aria-label="返回顶部">
+        <span class="brand-mark" aria-hidden="true">T</span>
+        <span class="brand-text" id="brand-name">THUdzy51</span>
+      </a>
+
+      <nav class="site-nav" aria-label="主导航">
+        <a href="#about" class="nav-link">关于</a>
+        <a href="#projects" class="nav-link">作品</a>
+        <a href="#writing" class="nav-link">文章</a>
+        <a href="#contact" class="nav-link">联系</a>
+      </nav>
+
+      <div class="header-actions">
+        <button
+          id="theme-toggle"
+          class="icon-btn"
+          type="button"
+          aria-label="切换浅色或深色模式"
+          title="切换浅色/深色模式"
+        >
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2"></path>
+            <path d="M12 20v2"></path>
+            <path d="m4.93 4.93 1.41 1.41"></path>
+            <path d="m17.66 17.66 1.41 1.41"></path>
+            <path d="M2 12h2"></path>
+            <path d="M20 12h2"></path>
+            <path d="m6.34 17.66-1.41 1.41"></path>
+            <path d="m19.07 4.93-1.41 1.41"></path>
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+          </svg>
+        </button>
+
+        <button
+          id="menu-toggle"
+          class="icon-btn mobile-only"
+          type="button"
+          aria-label="打开导航菜单"
+          aria-expanded="false"
+          aria-controls="mobile-nav"
+        >
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+            <path d="M4 7h16"></path>
+            <path d="M4 12h16"></path>
+            <path d="M4 17h16"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="mobile-nav" id="mobile-nav" hidden>
+      <a href="#about" class="mobile-nav-link">关于</a>
+      <a href="#projects" class="mobile-nav-link">作品</a>
+      <a href="#writing" class="mobile-nav-link">文章</a>
+      <a href="#contact" class="mobile-nav-link">联系</a>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- Hero 首屏 -->
+    <section class="hero section">
+      <div class="container hero-grid">
+        <div class="hero-copy reveal">
+          <div class="status-pill">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span id="hero-status">持续折腾中 · 欢迎交流</span>
+          </div>
+
+          <h1 class="hero-title">
+            你好，我是 <span class="accent-text" id="hero-name">THUdzy51</span>
+          </h1>
+
+          <p class="hero-subtitle" id="hero-headline">
+            用简洁的设计与好奇心，记录值得留下的作品与思考。
+          </p>
+
+          <p class="hero-bio" id="hero-bio">
+            你好，欢迎来到我的个人空间。这里汇总了我的个人项目、日常笔记与正在关注的事物。
+          </p>
+
+          <div class="hero-actions">
+            <a href="#projects" class="btn btn-primary">浏览作品</a>
+            <a href="#writing" class="btn btn-secondary">阅读文章</a>
+            <a id="hero-github" href="https://github.com/THUdzy51" target="_blank" rel="noopener noreferrer" class="btn btn-ghost">
+              GitHub
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M7 17 17 7"></path>
+                <path d="M7 7h10v10"></path>
+              </svg>
+            </a>
+          </div>
+        </div>
+
+        <aside class="hero-card reveal" aria-label="站点概览卡片">
+          <div class="card-header-row">
+            <span class="mono-label">PROFILE // 51</span>
+            <span class="mono-pill" id="hero-location">中国</span>
+          </div>
+          <p class="hero-role" id="hero-role">探索者 · 创作者 · 终身学习者</p>
+          <div class="divider"></div>
+          <dl class="now-list" id="hero-now-list"></dl>
+        </aside>
+      </div>
+    </section>
+
+    <!-- 关于我 -->
+    <section class="section" id="about">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="section-eyebrow">ABOUT</span>
+          <h2 class="section-title">关于我</h2>
+        </div>
+
+        <div class="about-grid">
+          <div class="about-text reveal" id="about-paragraphs"></div>
+
+          <div class="skills-card reveal">
+            <h3 class="card-title">兴趣与关键词</h3>
+            <div class="tag-cloud" id="skills-list"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 作品展示 -->
+    <section class="section" id="projects">
+      <div class="container">
+        <div class="section-head section-head-row reveal">
+          <div>
+            <span class="section-eyebrow">PROJECTS</span>
+            <h2 class="section-title">精选作品</h2>
+          </div>
+          <div class="filter-tabs" id="project-filters" role="tablist" aria-label="按分类筛选作品"></div>
+        </div>
+
+        <div class="projects-grid" id="projects-grid"></div>
+      </div>
+    </section>
+
+    <!-- 文章与笔记 -->
+    <section class="section" id="writing">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="section-eyebrow">WRITING</span>
+          <h2 class="section-title">文章与笔记</h2>
+          <p class="section-desc">点击任意标题即可在当前页面舒适阅读。</p>
+        </div>
+
+        <div class="posts-list" id="posts-list"></div>
+      </div>
+    </section>
+
+    <!-- 联系方式 -->
+    <section class="section" id="contact">
+      <div class="container">
+        <div class="contact-card reveal">
+          <div class="contact-copy">
+            <span class="section-eyebrow">CONTACT</span>
+            <h2 class="section-title">保持联系</h2>
+            <p class="section-desc">
+              有意思的想法、合作交流，或者只是打个招呼，都很欢迎给我发邮件或来 GitHub 留言。
+            </p>
+          </div>
+
+          <div class="contact-actions">
+            <div class="email-box">
+              <span class="mono-label">EMAIL</span>
+              <div class="email-row">
+                <a id="contact-email-link" href="mailto:hello@thudzy51.example" class="email-address">hello@thudzy51.example</a>
+                <button id="copy-email-btn" class="btn btn-secondary btn-sm" type="button">复制邮箱</button>
+              </div>
+            </div>
+
+            <div class="social-links" id="social-links"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p class="footer-copy">
+        © <span id="footer-year">2026</span> <span id="footer-name">THUdzy51</span> · 构建于 GitHub Pages
+      </p>
+      <a href="#top" class="footer-top-link">回到顶部 ↑</a>
+    </div>
+  </footer>
+
+  <!-- 文章站内阅读弹窗 -->
+  <div class="modal-backdrop" id="post-modal" hidden aria-hidden="true">
+    <article
+      class="modal-dialog"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="modal-title"
+    >
+      <div class="modal-header">
+        <div class="modal-meta">
+          <span class="post-category" id="modal-category"></span>
+          <span id="modal-date"></span>
+          <span>·</span>
+          <span id="modal-readtime"></span>
+        </div>
+        <button id="modal-close" class="icon-btn" type="button" aria-label="关闭阅读窗口">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+            <path d="M18 6 6 18"></path>
+            <path d="m6 6 12 12"></path>
+          </svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <h2 class="modal-title" id="modal-title"></h2>
+        <div class="modal-content" id="modal-content"></div>
+      </div>
+    </article>
+  </div>
+
+  <!-- 轻提示 -->
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="./data.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
