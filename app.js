@@ -6,6 +6,9 @@
 
   const THEME_KEY = "thudzy51-theme";
   let activeCategory = "全部";
+  let activeRegion = "all";
+  let selectedExperienceId = null;
+  let globeController = null;
   let toastTimer = null;
   let lastFocusedEl = null;
 
@@ -14,6 +17,7 @@
     document.documentElement.setAttribute("data-theme", theme);
     const meta = document.querySelector('meta[name="theme-color"]');
     if (meta) meta.setAttribute("content", theme === "dark" ? "#0b0c0e" : "#fafafa");
+    if (globeController) globeController.refreshTheme();
     if (persist) {
       try {
         localStorage.setItem(THEME_KEY, theme);
@@ -127,6 +131,251 @@
         span.textContent = s.value;
         a.append(strong, span);
         socialBox.appendChild(a);
+      });
+    }
+  }
+
+  /* ---------------- 全球足迹与 3D 旋转地球仪 ---------------- */
+  function formatCoords(lat, lng) {
+    const latStr = Math.abs(lat).toFixed(2) + "°" + (lat >= 0 ? "N" : "S");
+    const lngStr = Math.abs(lng).toFixed(2) + "°" + (lng >= 0 ? "E" : "W");
+    return latStr + ", " + lngStr;
+  }
+
+  function getFilteredExperiences() {
+    const all = Array.isArray(data.experiences) ? data.experiences : [];
+    if (activeRegion === "all") return all;
+    return all.filter(function (item) {
+      return item.region === activeRegion;
+    });
+  }
+
+  function renderExperienceFilters() {
+    const container = document.getElementById("experience-filters");
+    if (!container) return;
+
+    const all = Array.isArray(data.experiences) ? data.experiences : [];
+    const domesticCount = all.filter(function (e) {
+      return e.region === "domestic";
+    }).length;
+    const intlCount = all.filter(function (e) {
+      return e.region === "international";
+    }).length;
+
+    const tabs = [
+      { key: "all", label: "全部 (" + all.length + ")" },
+      { key: "domestic", label: "国内 (" + domesticCount + ")" },
+      { key: "international", label: "国际 (" + intlCount + ")" }
+    ];
+
+    container.innerHTML = "";
+    tabs.forEach(function (tab) {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.role = "tab";
+      btn.className = "filter-tab" + (tab.key === activeRegion ? " is-active" : "");
+      btn.setAttribute("aria-selected", String(tab.key === activeRegion));
+      btn.textContent = tab.label;
+      btn.addEventListener("click", function () {
+        activeRegion = tab.key;
+        const filtered = getFilteredExperiences();
+        if (
+          filtered.length &&
+          !filtered.some(function (e) {
+            return e.id === selectedExperienceId;
+          })
+        ) {
+          selectedExperienceId = filtered[0].id;
+        }
+        renderExperienceFilters();
+        renderExperienceSpotlight();
+        renderExperienceList();
+        if (globeController) {
+          globeController.setFilter(activeRegion);
+          if (selectedExperienceId) globeController.focusById(selectedExperienceId);
+        }
+      });
+      container.appendChild(btn);
+    });
+  }
+
+  function renderExperienceSpotlight() {
+    const box = document.getElementById("experience-spotlight");
+    if (!box) return;
+
+    const all = Array.isArray(data.experiences) ? data.experiences : [];
+    const exp =
+      all.find(function (e) {
+        return e.id === selectedExperienceId;
+      }) || all[0];
+
+    if (!exp) {
+      box.innerHTML = "";
+      return;
+    }
+
+    box.innerHTML = "";
+
+    const top = document.createElement("div");
+    top.className = "spotlight-top";
+
+    const pill = document.createElement("span");
+    pill.className = "region-pill is-" + exp.region;
+    pill.textContent =
+      (exp.region === "international" ? "国际经历" : "国内经历") +
+      (exp.category ? " · " + exp.category : "");
+
+    const period = document.createElement("span");
+    period.className = "spotlight-period";
+    period.textContent = exp.period || "";
+    top.append(pill, period);
+
+    const cityRow = document.createElement("div");
+    cityRow.className = "spotlight-city-row";
+
+    const city = document.createElement("h3");
+    city.className = "spotlight-city";
+    city.textContent = exp.city + " · " + exp.country;
+
+    const coords = document.createElement("span");
+    coords.className = "spotlight-coords";
+    coords.textContent = formatCoords(exp.lat, exp.lng);
+    cityRow.append(city, coords);
+
+    const org = document.createElement("p");
+    org.className = "spotlight-org";
+    org.textContent = exp.title + (exp.organization ? " — " + exp.organization : "");
+
+    const summary = document.createElement("p");
+    summary.className = "spotlight-summary";
+    summary.textContent = exp.summary || "";
+
+    const tags = document.createElement("div");
+    tags.className = "spotlight-tags";
+    (exp.highlights || []).forEach(function (h) {
+      const span = document.createElement("span");
+      span.className = "mini-tag";
+      span.textContent = h;
+      tags.appendChild(span);
+    });
+
+    box.append(top, cityRow, org, summary, tags);
+  }
+
+  function renderExperienceList() {
+    const list = document.getElementById("experience-list");
+    const countEl = document.getElementById("experience-count");
+    if (!list) return;
+
+    const items = getFilteredExperiences();
+    if (countEl) {
+      countEl.textContent = items.length + " 个坐标";
+    }
+
+    list.innerHTML = "";
+    items.forEach(function (exp) {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className =
+        "experience-item is-" +
+        exp.region +
+        (exp.id === selectedExperienceId ? " is-active" : "");
+
+      const left = document.createElement("div");
+      left.className = "exp-item-left";
+
+      const dot = document.createElement("span");
+      dot.className = "exp-dot is-" + exp.region;
+      dot.setAttribute("aria-hidden", "true");
+
+      const body = document.createElement("div");
+      body.className = "exp-item-body";
+
+      const cityRow = document.createElement("div");
+      cityRow.className = "exp-item-city";
+      const cityText = document.createElement("span");
+      cityText.textContent = exp.city + " · " + exp.country;
+      cityRow.appendChild(cityText);
+
+      if (exp.isHome) {
+        const homeTag = document.createElement("span");
+        homeTag.className = "exp-home-badge";
+        homeTag.textContent = "常驻";
+        cityRow.appendChild(homeTag);
+      }
+
+      const title = document.createElement("p");
+      title.className = "exp-item-title";
+      title.textContent = exp.title;
+
+      body.append(cityRow, title);
+      left.append(dot, body);
+
+      const period = document.createElement("span");
+      period.className = "exp-item-period";
+      period.textContent = exp.period || "";
+
+      btn.append(left, period);
+      btn.addEventListener("click", function () {
+        selectedExperienceId = exp.id;
+        renderExperienceSpotlight();
+        renderExperienceList();
+        if (globeController) globeController.focusById(exp.id);
+      });
+
+      list.appendChild(btn);
+    });
+  }
+
+  function initExperiences() {
+    const all = Array.isArray(data.experiences) ? data.experiences : [];
+    if (!all.length) return;
+
+    const home =
+      all.find(function (e) {
+        return e.isHome;
+      }) || all[0];
+    selectedExperienceId = home.id;
+
+    renderExperienceFilters();
+    renderExperienceSpotlight();
+    renderExperienceList();
+
+    const canvas = document.getElementById("experience-globe");
+    const tooltip = document.getElementById("globe-tooltip");
+    if (canvas && typeof window.initExperienceGlobe === "function") {
+      globeController = window.initExperienceGlobe({
+        canvas: canvas,
+        tooltipEl: tooltip,
+        experiences: all,
+        onSelect: function (exp) {
+          selectedExperienceId = exp.id;
+          renderExperienceSpotlight();
+          renderExperienceList();
+        }
+      });
+    }
+
+    const toggleBtn = document.getElementById("globe-toggle-rotate");
+    if (toggleBtn && globeController) {
+      toggleBtn.textContent = globeController.isAutoRotating() ? "暂停旋转" : "开启旋转";
+      toggleBtn.addEventListener("click", function () {
+        const running = globeController.toggleAutoRotate();
+        toggleBtn.textContent = running ? "暂停旋转" : "开启旋转";
+      });
+    }
+
+    const chinaBtn = document.getElementById("globe-focus-china");
+    if (chinaBtn && globeController) {
+      chinaBtn.addEventListener("click", function () {
+        globeController.setView(108, 32);
+      });
+    }
+
+    const worldBtn = document.getElementById("globe-focus-world");
+    if (worldBtn && globeController) {
+      worldBtn.addEventListener("click", function () {
+        globeController.setView(42, 22);
       });
     }
   }
@@ -461,6 +710,7 @@
 
   /* ---------------- 启动 ---------------- */
   renderProfile();
+  initExperiences();
   renderProjectFilters();
   renderProjects();
   renderPosts();

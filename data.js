@@ -13,8 +13,8 @@ window.SITE_DATA = {
     status: "持续折腾中 · 欢迎交流",
     headline: "用简洁的设计与好奇心，记录值得留下的作品与思考。",
     bio: "你好，欢迎来到我的个人空间。这里汇总了我的个人项目、日常笔记与正在关注的事物。我相信好东西往往克制、清晰且经得起时间检验。",
-    location: "中国",
-    email: "hello@thudzy51.example", // 替换为你自己的常用邮箱
+    location: "北京 · 清华大学",
+    email: "dongzy24@mails.tsinghua.edu.cn",
     githubUrl: "https://github.com/THUdzy51",
     about: [
       "这里是 THUdzy51 的数字自留地。相比分散在不同平台的信息流，我更希望拥有一个完全属于自己、安静且可控的小站，用来安放长期沉淀下来的作品与文字。",
@@ -48,6 +48,105 @@ window.SITE_DATA = {
       // { label: "知乎 / 小红书 / 微博", value: "@你的昵称", url: "https://..." }
     ]
   },
+
+  /**
+   * 全球足迹与经历（自动渲染在旋转 3D 地球仪与右侧经历面板中）
+   * region: "domestic"（国内经历） | "international"（国际经历）
+   * isHome: true 表示主场/常驻坐标，地球仪会自动从这里向其他城市绘制航线
+   */
+  experiences: [
+    {
+      id: "beijing-tsinghua",
+      city: "北京",
+      country: "中国",
+      region: "domestic",
+      isHome: true,
+      lat: 39.9997,
+      lng: 116.3267,
+      period: "2024 – 至今",
+      category: "常驻 · 求学科研",
+      title: "清华大学 · 学习与研究",
+      organization: "清华大学 (Tsinghua University)",
+      summary:
+        "目前常驻北京清华园，围绕研究方向与个人兴趣持续学习、实践与积累。欢迎通过邮箱 dongzy24@mails.tsinghua.edu.cn 与我联系交流。",
+      highlights: ["清华大学", "北京常驻", "科研学习"]
+    },
+    {
+      id: "shanghai-domestic",
+      city: "上海",
+      country: "中国",
+      region: "domestic",
+      lat: 31.2304,
+      lng: 121.4737,
+      period: "2025",
+      category: "学术会议（示例）",
+      title: "国内学术会议与同行交流（示例）",
+      organization: "上海 · 学术研讨 / 实践调研",
+      summary:
+        "国内足迹示例占位：可替换为你在国内各城市参加的学术会议、暑期学校、实习实践或求学经历，只需在 data.js 修改坐标与文案。",
+      highlights: ["国内交流", "学术会议", "示例可替换"]
+    },
+    {
+      id: "chengdu-domestic",
+      city: "成都",
+      country: "中国",
+      region: "domestic",
+      lat: 30.5728,
+      lng: 104.0668,
+      period: "2024",
+      category: "实地调研（示例）",
+      title: "西部实地调研与交流（示例）",
+      organization: "四川 · 科研考察 / 合作访问",
+      summary:
+        "国内足迹示例占位：记录你在国内不同地区的科研考察、联合项目、竞赛或生活成长足迹。",
+      highlights: ["实地调研", "国内足迹", "示例可替换"]
+    },
+    {
+      id: "zurich-intl",
+      city: "苏黎世",
+      country: "瑞士",
+      region: "international",
+      lat: 47.3769,
+      lng: 8.5417,
+      period: "2026",
+      category: "高校访学（示例）",
+      title: "欧洲高校访学与学术研讨（示例）",
+      organization: "欧洲合作院校 / 国际研讨会",
+      summary:
+        "国际足迹示例占位：适合展示你的海外交流、短期访学、联合培养或欧洲学术会议经历，地球仪会自动绘制跨洲航线。",
+      highlights: ["国际交流", "欧洲访学", "示例可替换"]
+    },
+    {
+      id: "san-francisco-intl",
+      city: "旧金山",
+      country: "美国",
+      region: "international",
+      lat: 37.7749,
+      lng: -122.4194,
+      period: "2025",
+      category: "国际会议（示例）",
+      title: "国际学术年会与报告展示（示例）",
+      organization: "国际学术会议（美洲）",
+      summary:
+        "国际足迹示例占位：展示你在海外参加国际大会、口头报告或海报展示以及跨国合作的精彩瞬间。",
+      highlights: ["国际会议", "学术报告", "示例可替换"]
+    },
+    {
+      id: "tokyo-intl",
+      city: "东京",
+      country: "日本",
+      region: "international",
+      lat: 35.6762,
+      lng: 139.6503,
+      period: "2025",
+      category: "国际论坛（示例）",
+      title: "亚太青年学者论坛（示例）",
+      organization: "东京 · 国际联合论坛",
+      summary:
+        "国际足迹示例占位：在 data.js 的 experiences 数组里填上城市名称与经纬度，即可自由扩展你的全球足迹地图。",
+      highlights: ["亚太合作", "国际视野", "示例可替换"]
+    }
+  ],
 
   /**
    * 作品 / 项目列表

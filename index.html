@@ -38,6 +38,7 @@
       </a>
 
       <nav class="site-nav" aria-label="主导航">
+        <a href="#journey" class="nav-link">足迹</a>
         <a href="#about" class="nav-link">关于</a>
         <a href="#projects" class="nav-link">作品</a>
         <a href="#writing" class="nav-link">文章</a>
@@ -86,6 +87,7 @@
     </div>
 
     <div class="mobile-nav" id="mobile-nav" hidden>
+      <a href="#journey" class="mobile-nav-link">足迹</a>
       <a href="#about" class="mobile-nav-link">关于</a>
       <a href="#projects" class="mobile-nav-link">作品</a>
       <a href="#writing" class="mobile-nav-link">文章</a>
@@ -116,8 +118,8 @@
           </p>
 
           <div class="hero-actions">
-            <a href="#projects" class="btn btn-primary">浏览作品</a>
-            <a href="#writing" class="btn btn-secondary">阅读文章</a>
+            <a href="#journey" class="btn btn-primary">探索全球足迹</a>
+            <a href="#projects" class="btn btn-secondary">浏览作品</a>
             <a id="hero-github" href="https://github.com/THUdzy51" target="_blank" rel="noopener noreferrer" class="btn btn-ghost">
               GitHub
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -131,12 +133,74 @@
         <aside class="hero-card reveal" aria-label="站点概览卡片">
           <div class="card-header-row">
             <span class="mono-label">PROFILE // 51</span>
-            <span class="mono-pill" id="hero-location">中国</span>
+            <span class="mono-pill" id="hero-location">北京 · 清华大学</span>
           </div>
           <p class="hero-role" id="hero-role">探索者 · 创作者 · 终身学习者</p>
           <div class="divider"></div>
           <dl class="now-list" id="hero-now-list"></dl>
         </aside>
+      </div>
+    </section>
+
+    <!-- 全球足迹 · 旋转地球仪 -->
+    <section class="section" id="journey">
+      <div class="container">
+        <div class="section-head section-head-row reveal">
+          <div>
+            <span class="section-eyebrow">GLOBAL FOOTPRINT</span>
+            <h2 class="section-title">国际与国内经历</h2>
+            <p class="section-desc">拖动旋转地球仪，或点击任意城市坐标与卡片，查看我的国内外学习、科研与交流足迹。</p>
+          </div>
+          <div class="filter-tabs" id="experience-filters" role="tablist" aria-label="按地区筛选经历"></div>
+        </div>
+
+        <div class="journey-shell reveal">
+          <div class="globe-stage">
+            <div class="globe-legend" aria-label="图例">
+              <span class="legend-item">
+                <span class="legend-dot is-domestic" aria-hidden="true"></span>
+                国内经历
+              </span>
+              <span class="legend-item">
+                <span class="legend-dot is-international" aria-hidden="true"></span>
+                国际经历
+              </span>
+            </div>
+
+            <div class="globe-canvas-wrap">
+              <canvas
+                id="experience-globe"
+                class="globe-canvas"
+                aria-label="可交互旋转 3D 地球仪，展示国际与国内经历"
+              ></canvas>
+              <div id="globe-tooltip" class="globe-tooltip" hidden></div>
+            </div>
+
+            <div class="globe-toolbar">
+              <div class="globe-controls">
+                <button id="globe-toggle-rotate" class="btn btn-secondary btn-sm" type="button">
+                  暂停旋转
+                </button>
+                <button id="globe-focus-china" class="btn btn-secondary btn-sm" type="button">
+                  聚焦中国
+                </button>
+                <button id="globe-focus-world" class="btn btn-secondary btn-sm" type="button">
+                  全球视角
+                </button>
+              </div>
+              <span class="globe-hint">拖拽自由旋转 · 点击亮点定位</span>
+            </div>
+          </div>
+
+          <div class="experience-panel">
+            <div class="experience-spotlight" id="experience-spotlight" aria-live="polite"></div>
+            <div class="experience-list-head">
+              <span class="mono-label">FOOTPRINTS</span>
+              <span class="experience-count" id="experience-count"></span>
+            </div>
+            <div class="experience-list" id="experience-list"></div>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -203,7 +267,7 @@
             <div class="email-box">
               <span class="mono-label">EMAIL</span>
               <div class="email-row">
-                <a id="contact-email-link" href="mailto:hello@thudzy51.example" class="email-address">hello@thudzy51.example</a>
+                <a id="contact-email-link" href="mailto:dongzy24@mails.tsinghua.edu.cn" class="email-address">dongzy24@mails.tsinghua.edu.cn</a>
                 <button id="copy-email-btn" class="btn btn-secondary btn-sm" type="button">复制邮箱</button>
               </div>
             </div>
@@ -256,6 +320,8 @@
   <!-- 轻提示 -->
   <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 
+  <script src="./world-land.js"></script>
+  <script src="./globe.js"></script>
   <script src="./data.js"></script>
   <script src="./app.js"></script>
 </body>
