@@ -1206,8 +1206,8 @@ button {
   position: absolute;
   top: 0;
   left: 0;
-  width: 72px;
-  height: 72px;
+  width: 66px;
+  height: 66px;
   padding: 0;
   border-radius: 999px;
   border: 1px solid var(--rule-strong);
@@ -1395,6 +1395,12 @@ button {
   gap: 6px 14px;
   font-size: 12.5px;
   color: var(--ink-muted);
+}
+
+.project-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
 }
 
 .project-detail-btn {
