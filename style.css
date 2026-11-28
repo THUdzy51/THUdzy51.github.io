@@ -1169,202 +1169,162 @@ button {
   line-height: 1.4;
 }
 
-/* 右栏：六维 SVG 雷达图 + 精准水平能力条 */
+/* 右栏：Apple Watch 蜂窝动态缩放气泡云（watchOS Honeycomb） */
 
 .skills-head {
   display: flex;
   align-items: baseline;
   justify-content: space-between;
   flex-wrap: wrap;
-  gap: 12px;
-  margin-bottom: 18px;
+  gap: 10px;
+  margin-bottom: 14px;
 }
 
 .skills-head .sub-heading {
   margin: 0;
 }
 
-.radar-stage {
-  padding: 12px 0 18px;
-  margin-bottom: 16px;
+.watch-hint {
+  font-size: 12px;
+  color: var(--ink-muted);
+}
+
+.watch-stage {
+  position: relative;
+  width: 100%;
+  height: 330px;
   border-top: 1px solid var(--rule);
   border-bottom: 1px solid var(--rule);
+  overflow: hidden;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: manipulation;
+  background: radial-gradient(circle at 50% 50%, var(--surface), transparent 72%);
 }
 
-.radar-wrap {
-  width: 100%;
-  max-width: 400px;
-  margin: 0 auto;
-}
-
-.radar-svg {
-  display: block;
-  width: 100%;
-  height: auto;
-  overflow: visible;
-}
-
-.radar-ring {
-  fill: none;
-  stroke: var(--rule);
-  stroke-width: 1;
-}
-
-.radar-ring.is-outer {
-  stroke: var(--rule-strong);
-}
-
-.radar-axis {
-  stroke: var(--rule);
-  stroke-width: 1;
-}
-
-.radar-area {
-  fill: var(--accent-soft);
-  stroke: var(--accent);
-  stroke-width: 1.8;
-  stroke-linejoin: round;
-}
-
-.radar-dot-halo {
-  fill: var(--accent-soft);
-}
-
-.radar-dot {
-  fill: var(--accent);
-  stroke: var(--bg);
-  stroke-width: 1.5;
-}
-
-.radar-label {
-  font-size: 10.5px;
-  font-weight: 600;
-  fill: var(--ink);
-}
-
-.radar-label-sub {
-  font-size: 9.5px;
-  font-weight: 400;
-  fill: var(--ink-muted);
-}
-
-.skill-bars-list {
+.watch-bubble {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 72px;
+  height: 72px;
+  padding: 0;
+  border-radius: 999px;
+  border: 1px solid var(--rule-strong);
+  background: var(--bg);
+  box-shadow: 0 4px 14px -6px rgba(20, 24, 31, 0.14);
   display: flex;
   flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  will-change: transform;
+  transition: border-color 0.18s ease, box-shadow 0.2s ease, background-color 0.18s ease;
 }
 
-.skill-meter {
+[data-theme="dark"] .watch-bubble {
+  background: #171c25;
+  box-shadow: 0 6px 18px -6px rgba(0, 0, 0, 0.55);
+}
+
+.watch-bubble:hover,
+.watch-bubble.is-selected {
+  border-color: var(--accent);
+  box-shadow: 0 10px 24px -8px rgba(29, 78, 137, 0.28);
+}
+
+[data-theme="dark"] .watch-bubble:hover,
+[data-theme="dark"] .watch-bubble.is-selected {
+  box-shadow: 0 10px 26px -8px rgba(125, 180, 232, 0.28);
+}
+
+.watch-bubble-icon {
   display: flex;
-  align-items: flex-start;
-  gap: 12px;
-  padding: 12px 0;
-  border-bottom: 1px solid var(--rule);
-}
-
-.skill-meter:last-child {
-  border-bottom: none;
-}
-
-.skill-brand-icon {
+  align-items: center;
+  justify-content: center;
   width: 30px;
   height: 30px;
-  border-radius: 6px;
+}
+
+.watch-bubble-icon svg {
+  width: 28px;
+  height: 28px;
+  display: block;
+}
+
+.watch-bubble-label {
+  font-size: 9.5px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--ink-secondary);
+  line-height: 1;
+}
+
+.watch-readout {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 16px 0 4px;
+  min-height: 78px;
+}
+
+.watch-readout-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 999px;
   background: var(--surface);
   border: 1px solid var(--rule);
   display: inline-flex;
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
-  margin-top: 1px;
+  margin-top: 2px;
 }
 
-.skill-brand-icon svg {
-  width: 19px;
-  height: 19px;
+.watch-readout-icon svg {
+  width: 21px;
+  height: 21px;
   display: block;
 }
 
-.skill-meter-content {
+.watch-readout-body {
   flex: 1;
   min-width: 0;
 }
 
-.skill-meter-top {
+.watch-readout-top {
   display: flex;
   align-items: baseline;
   justify-content: space-between;
-  gap: 12px;
-  margin-bottom: 6px;
-}
-
-.skill-meter-left {
-  display: inline-flex;
-  align-items: baseline;
+  flex-wrap: wrap;
   gap: 8px;
-  min-width: 0;
+  margin-bottom: 3px;
 }
 
-.skill-code {
-  font-family: var(--font-mono);
-  font-size: 11px;
-  font-weight: 600;
-  color: var(--ink-muted);
-  min-width: 26px;
-}
-
-.skill-meter-name {
-  font-size: 14px;
+.watch-readout-name {
+  font-size: 14.5px;
   font-weight: 600;
   color: var(--ink);
 }
 
-.skill-meter-right {
-  display: inline-flex;
-  align-items: baseline;
-  gap: 10px;
-  flex-shrink: 0;
-}
-
-.skill-tier {
-  font-size: 11.5px;
-  color: var(--ink-muted);
-}
-
-.skill-pct {
-  font-family: var(--font-mono);
+.watch-readout-group {
   font-size: 12px;
-  color: var(--ink-secondary);
-  font-variant-numeric: tabular-nums;
+  font-weight: 500;
 }
 
-.skill-track {
-  width: 100%;
-  height: 4px;
-  border-radius: 2px;
-  background: var(--surface-hover);
-  overflow: hidden;
-  margin-bottom: 5px;
+.watch-readout-group.is-programming {
+  color: var(--domestic);
 }
 
-.skill-fill {
-  height: 100%;
-  border-radius: 2px;
-  transition: width 0.5s var(--ease);
+.watch-readout-group.is-software {
+  color: var(--international);
 }
 
-.skill-fill.is-programming {
-  background: var(--domestic);
-}
-
-.skill-fill.is-software {
-  background: var(--international);
-}
-
-.skill-meter-desc {
+.watch-readout-desc {
   margin: 0;
-  font-size: 12.5px;
-  color: var(--ink-muted);
-  line-height: 1.45;
+  font-size: 13px;
+  line-height: 1.55;
+  color: var(--ink-secondary);
 }
 
 /* --------------------------------------------------------------------------
