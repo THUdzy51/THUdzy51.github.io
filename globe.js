@@ -118,6 +118,15 @@
     const tooltipEl = options.tooltipEl;
     const experiences = Array.isArray(options.experiences) ? options.experiences : [];
     const onSelect = typeof options.onSelect === "function" ? options.onSelect : function () {};
+    let currentLang = options.lang || "zh";
+    let regionLabels = options.regionLabels || { domestic: "国内", international: "国际" };
+
+    function pickText(field) {
+      if (field && typeof field === "object") {
+        return field[currentLang] || field.zh || field.en || "";
+      }
+      return field || "";
+    }
 
     if (!canvas || !canvas.getContext) return null;
     const ctx = canvas.getContext("2d");
@@ -689,7 +698,7 @@
         drawRoundedPill(
           item.pin.sx,
           item.pin.sy,
-          item.pin.exp.city,
+          pickText(item.pin.exp.city),
           item.priority >= 2,
           item.color
         );
@@ -734,7 +743,8 @@
         return;
       }
       const exp = pin.exp;
-      const regionTag = exp.region === "international" ? "国际" : "国内";
+      const regionTag =
+        exp.region === "international" ? regionLabels.international : regionLabels.domestic;
       tooltipEl.innerHTML = "";
 
       const head = document.createElement("div");
@@ -743,12 +753,12 @@
       badge.className = "globe-tooltip-badge is-" + exp.region;
       badge.textContent = regionTag;
       const city = document.createElement("strong");
-      city.textContent = exp.city + " · " + exp.country;
+      city.textContent = pickText(exp.city) + " · " + pickText(exp.country);
       head.append(badge, city);
 
       const sub = document.createElement("div");
       sub.className = "globe-tooltip-sub";
-      sub.textContent = exp.title;
+      sub.textContent = pickText(exp.title);
 
       tooltipEl.append(head, sub);
       tooltipEl.hidden = false;
@@ -899,6 +909,10 @@
       },
       refreshTheme: function () {
         palette = getThemePalette();
+      },
+      setLanguage: function (lang, labels) {
+        currentLang = lang || "zh";
+        if (labels) regionLabels = labels;
       },
       destroy: function () {
         if (rafId) window.cancelAnimationFrame(rafId);

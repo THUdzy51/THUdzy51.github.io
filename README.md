@@ -1,19 +1,4 @@
 # THUdzy51.github.io
 
-`THUdzy51` 的极简现代风个人主页，基于纯 HTML / CSS / JavaScript 构建，零构建依赖，通过 GitHub Pages 自动发布至 **https://thudzy51.github.io**。
-
-## 功能特点
-
-- **交互式 3D 旋转地球仪（全球足迹）**：内置离线世界海岸线与点阵地球仪，支持自由拖拽旋转、暂停/聚焦、国内外经历筛选，以及从北京出发的动态大圆航线与坐标定位。
-- **极简现代风 + 浅色/深色模式**：自动跟随系统偏好，并支持手动一键切换且记住选择（地球仪配色自动同步适配）。
-- **单文件轻松维护**：所有个人简介、国内外足迹坐标、作品卡片、文章和社交链接都集中在 `data.js` 中，改字发文章无需碰排版代码。
-- **作品分类筛选 & 站内文章阅读器**：支持按标签筛选作品，点击文章直接在弹窗阅读器中展开全文（支持 `Esc` 关闭）。
-- **一键复制邮箱 & 自带 404 页面**：适配桌面端与手机端。
-
-## 如何修改成你自己的内容
-
-直接编辑 `data.js`（既可以在本地改，也可以直接在 GitHub 网页里点开 `data.js` 右上角铅笔图标在线编辑并提交）：
-1. 修改 `profile` 里的昵称、简介、`email`（邮箱）和 `socials`（社交链接）。
-2. 修改 `experiences` 里的城市、经纬度（`lat`/`lng`）、`region`（`"domestic"` 国内 / `"international"` 国际）和经历描述，地球仪与航线会自动更新。
-3. 修改 `projects` 里的作品名称、简介与链接。
-4. 在 `posts` 数组里新增或编辑你的文章。
+This site is protected with client-side **AES-256-GCM** encryption (`PBKDF2-SHA256`).
+No plaintext personal content or media assets are stored in this repository.
