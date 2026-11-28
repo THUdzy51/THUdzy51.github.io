@@ -1426,10 +1426,282 @@ button {
 }
 
 .skill-group-title {
-  margin: 0 0 8px;
+  margin: 0 0 10px;
   font-size: 12.5px;
   font-weight: 600;
   color: var(--text-muted);
+}
+
+.certs-block {
+  margin-top: 18px;
+}
+
+.cert-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.cert-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 11px 12px;
+  border-radius: 12px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  transition: border-color 0.2s ease, transform 0.2s var(--ease);
+}
+
+.cert-item:hover {
+  border-color: var(--border-strong);
+  transform: translateY(-1px);
+}
+
+.cert-icon {
+  width: 30px;
+  height: 30px;
+  border-radius: 9px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.cert-icon svg {
+  width: 16px;
+  height: 16px;
+}
+
+.cert-body {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.cert-title {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text);
+  line-height: 1.35;
+}
+
+.cert-sub {
+  font-size: 11.5px;
+  color: var(--text-muted);
+  line-height: 1.4;
+}
+
+/* 可视化技能图谱（SVG 雷达图 + 分类能力条） */
+
+.skills-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.skills-card-head .card-title {
+  margin: 0;
+}
+
+.filter-tabs-sm {
+  padding: 3px;
+  border-radius: 10px;
+}
+
+.filter-tabs-sm .filter-tab {
+  padding: 4px 10px;
+  font-size: 12px;
+}
+
+.radar-panel {
+  padding: 14px 14px 10px;
+  border-radius: 14px;
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+  margin-bottom: 16px;
+  text-align: center;
+}
+
+.radar-wrap {
+  width: 100%;
+  max-width: 390px;
+  margin: 4px auto 0;
+}
+
+.radar-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.radar-ring {
+  fill: none;
+  stroke: var(--border);
+  stroke-width: 1;
+}
+
+.radar-ring.is-outer {
+  stroke: var(--border-strong);
+}
+
+.radar-axis {
+  stroke: var(--border);
+  stroke-width: 1;
+  stroke-dasharray: 2 3;
+}
+
+.radar-area {
+  fill: var(--accent-soft);
+  stroke: var(--accent);
+  stroke-width: 2;
+  stroke-linejoin: round;
+  transition: opacity 0.25s ease;
+}
+
+.radar-dot-halo {
+  fill: var(--accent-soft);
+  transition: r 0.2s ease;
+}
+
+.radar-dot {
+  fill: var(--accent);
+  stroke: var(--bg-elevated);
+  stroke-width: 1.6;
+}
+
+.radar-node:hover .radar-dot-halo {
+  r: 9;
+}
+
+.radar-label {
+  font-size: 10.5px;
+  font-weight: 600;
+  fill: var(--text);
+}
+
+.radar-label-sub {
+  font-size: 9.5px;
+  font-weight: 400;
+  fill: var(--text-muted);
+}
+
+.skill-bars-list {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 9px;
+}
+
+.skill-meter {
+  padding: 11px 12px 10px;
+  border-radius: 12px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  transition: border-color 0.2s ease, transform 0.2s var(--ease);
+}
+
+.skill-meter:hover {
+  border-color: var(--border-strong);
+  transform: translateY(-1px);
+}
+
+.skill-meter-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  margin-bottom: 7px;
+}
+
+.skill-meter-left {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-width: 0;
+}
+
+.skill-code {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 700;
+  padding: 2px 5px;
+  border-radius: 6px;
+  flex-shrink: 0;
+}
+
+.skill-code.is-programming {
+  color: var(--domestic);
+  background: var(--domestic-soft);
+}
+
+.skill-code.is-software {
+  color: var(--international);
+  background: var(--international-soft);
+}
+
+.skill-meter-name {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--text);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.skill-meter-right {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.skill-tier {
+  font-size: 10.5px;
+  color: var(--text-muted);
+}
+
+.skill-pct {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.skill-track {
+  width: 100%;
+  height: 6px;
+  border-radius: 999px;
+  background: var(--bg-subtle);
+  overflow: hidden;
+  margin-bottom: 6px;
+}
+
+.skill-fill {
+  height: 100%;
+  border-radius: 999px;
+  transition: width 0.55s var(--ease);
+}
+
+.skill-fill.is-programming {
+  background: linear-gradient(90deg, var(--domestic), #38bdf8);
+}
+
+.skill-fill.is-software {
+  background: linear-gradient(90deg, var(--international), #f59e0b);
+}
+
+.skill-meter-desc {
+  margin: 0;
+  font-size: 11.5px;
+  color: var(--text-muted);
+  line-height: 1.4;
 }
 
 .card-title {
@@ -2184,6 +2456,11 @@ button {
   .output-item {
     grid-template-columns: 1fr;
     gap: 6px;
+  }
+
+  .cert-grid,
+  .skill-bars-list {
+    grid-template-columns: 1fr;
   }
 
   .honor-row {
