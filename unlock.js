@@ -189,9 +189,9 @@
         })
         .catch(function () {
           submit.disabled = false;
-          submit.textContent = "进入主页 · Unlock";
+          submit.textContent = "进入主页";
           input.select();
-          showError("密码不正确，请重试 / Incorrect password.");
+          showError("密码不正确，请重试。");
         });
     });
   }

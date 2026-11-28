@@ -4,8 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="robots" content="noindex, nofollow, noarchive" />
-  <title>THUdzy51 · Private Access</title>
-  <meta name="theme-color" content="#fafafa" />
+  <title>访问验证 · THUdzy51</title>
+  <meta name="theme-color" content="#ffffff" />
   <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
   <link rel="stylesheet" href="./style.css" />
   <script>
@@ -16,7 +16,7 @@
         var theme = saved || (preferDark ? "dark" : "light");
         document.documentElement.setAttribute("data-theme", theme);
         var meta = document.querySelector('meta[name="theme-color"]');
-        if (meta) meta.setAttribute("content", theme === "dark" ? "#0b0c0e" : "#fafafa");
+        if (meta) meta.setAttribute("content", theme === "dark" ? "#0e1116" : "#ffffff");
       } catch (e) {}
     })();
   </script>
@@ -26,12 +26,12 @@
     <div class="lock-topbar">
       <button
         id="lock-theme-toggle"
-        class="icon-btn"
+        class="tool-btn"
         type="button"
         aria-label="切换浅色或深色模式"
         title="Toggle Theme"
       >
-        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <circle cx="12" cy="12" r="4"></circle>
           <path d="M12 2v2"></path>
           <path d="M12 20v2"></path>
@@ -42,24 +42,23 @@
           <path d="m6.34 17.66-1.41 1.41"></path>
           <path d="m19.07 4.93-1.41 1.41"></path>
         </svg>
-        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
         </svg>
       </button>
     </div>
 
-    <div class="lock-card" id="lock-card">
+    <div class="lock-panel" id="lock-card">
       <div class="lock-icon-wrap" aria-hidden="true">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
           <rect x="4" y="11" width="16" height="10" rx="2"></rect>
           <path d="M8 11V7a4 4 0 0 1 8 0v4"></path>
         </svg>
       </div>
-      <span class="lock-eyebrow">PRIVATE ACCESS</span>
       <h1 class="lock-title">访问验证</h1>
       <p class="lock-desc">
-        该页面已启用端到端加密保护，请输入访问密码进入。<br />
-        This site is encrypted. Enter password to continue.
+        请输入访问密码以解锁完整页面。<br />
+        Enter the password to continue.
       </p>
 
       <form class="lock-form" id="lock-form" autocomplete="off">
@@ -68,7 +67,7 @@
             id="lock-password"
             class="lock-input"
             type="password"
-            placeholder="请输入访问密码 / Password"
+            placeholder="访问密码 / Password"
             autocomplete="current-password"
             required
             autofocus
@@ -80,20 +79,18 @@
             aria-label="显示或隐藏密码"
             title="Show / Hide"
           >
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"></path>
               <circle cx="12" cy="12" r="3"></circle>
             </svg>
           </button>
         </div>
 
-        <button id="lock-submit" class="btn btn-primary lock-submit" type="submit">
-          进入主页 · Unlock
+        <button id="lock-submit" class="solid-btn lock-submit" type="submit">
+          进入主页
         </button>
         <p class="lock-error" id="lock-error" role="alert" aria-live="polite"></p>
       </form>
-
-      <p class="lock-foot">AES-256-GCM · PBKDF2-SHA256</p>
     </div>
   </div>
 
