@@ -539,6 +539,80 @@ button {
   gap: 16px;
 }
 
+.hero-character {
+  display: block;
+  width: 216px;
+  aspect-ratio: 2 / 3;
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+  background: #ffffff;
+  cursor: zoom-in;
+  transition: border-color 0.18s ease;
+}
+
+.hero-character:hover {
+  border-color: var(--rule-strong);
+}
+
+.hero-character-img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+.hero-identity {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.hero-identity .portrait-wrap {
+  width: 72px;
+  flex: 0 0 auto;
+}
+
+.character-preview {
+  position: fixed;
+  max-width: min(92vw, 680px);
+  max-height: calc(100dvh - 40px);
+  padding: 16px;
+  overflow: hidden;
+  border: 1px solid var(--rule);
+  border-radius: 10px;
+  background: #ffffff;
+  box-shadow: var(--shadow-modal);
+}
+
+.character-preview::backdrop {
+  background: rgba(10, 14, 22, 0.66);
+}
+
+.character-preview-img {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: calc(100dvh - 74px);
+  object-fit: contain;
+}
+
+.character-preview-close {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  color: #14181f;
+  background: rgba(255, 255, 255, 0.94);
+  border: 1px solid #e5e8ed;
+}
+
+body:has(.character-preview[open]) {
+  overflow: hidden;
+}
+
 .portrait-wrap {
   margin: 0;
   width: 188px;
@@ -582,6 +656,10 @@ button {
   grid-template-columns: minmax(0, 1.15fr) minmax(300px, 0.85fr);
   gap: 44px;
   align-items: start;
+}
+
+.journey-layout > * {
+  min-width: 0;
 }
 
 .globe-column {
@@ -2035,10 +2113,21 @@ button {
     order: -1;
     flex-direction: row;
     align-items: center;
+    gap: 24px;
   }
 
-  .portrait-wrap {
-    width: 112px;
+  .hero-character {
+    width: 156px;
+    flex: 0 0 auto;
+  }
+
+  .hero-identity {
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .hero-identity .portrait-wrap {
+    width: 88px;
   }
 
   .hero-meta-grid {
@@ -2069,6 +2158,18 @@ button {
 
   .hero {
     padding: 40px 0 48px;
+  }
+
+  .hero-aside {
+    justify-content: center;
+  }
+
+  .hero-character {
+    width: 140px;
+  }
+
+  .hero-identity .portrait-wrap {
+    width: 80px;
   }
 
   .site-nav {
