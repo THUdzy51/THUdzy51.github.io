@@ -2,3 +2,7 @@
 
 This site is protected with client-side **AES-256-GCM** encryption (`PBKDF2-SHA256`).
 No plaintext personal content or media assets are stored in this repository.
+
+## Approved avatar master
+
+The approved avatar master, identity-lock instructions, provenance and pixel-preservation utility are stored in a versioned [encrypted archive](archives/README.md). This archive does not change the current homepage layout or displayed portrait.
