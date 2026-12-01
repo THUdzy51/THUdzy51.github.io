@@ -2207,7 +2207,7 @@ body:has(.character-preview[open]) {
   }
 }
 
-/* Three approved portraits on independent painted stages. */
+/* Three native-alpha portraits on independent painted stages. */
 .entrance {
   --stage-height: calc(100svh - var(--header-h));
   position: relative;
@@ -2304,10 +2304,6 @@ body:has(.character-preview[open]) {
   width: 100%;
   height: 100%;
   object-fit: contain;
-  -webkit-mask-size: 100% 100%;
-  mask-size: 100% 100%;
-  -webkit-mask-repeat: no-repeat;
-  mask-repeat: no-repeat;
   user-select: none;
 }
 .entrance-scene[data-scene="running"] .entrance-character { left: 72%; height: 112%; top: 49%; }
