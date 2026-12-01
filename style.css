@@ -1364,6 +1364,26 @@ button {
   color: var(--ink-muted);
 }
 
+.project-emblem {
+  margin-top: 10px;
+  width: 54px;
+  height: 54px;
+  padding: 6px;
+  border-radius: 8px;
+  background: #ffffff;
+  border: 1px solid var(--rule);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.project-emblem img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
 .project-title {
   margin: 0 0 8px;
   font-size: 16.5px;
@@ -1725,6 +1745,28 @@ button {
 
 .modal-content li {
   margin-bottom: 8px;
+}
+
+.modal-figure {
+  margin: 20px 0 6px;
+  padding: 12px;
+  border-radius: 6px;
+  border: 1px solid var(--rule);
+  background: #ffffff;
+}
+
+.modal-figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 4px;
+}
+
+.modal-figure figcaption {
+  margin-top: 10px;
+  font-size: 12.5px;
+  line-height: 1.55;
+  color: #434b57;
 }
 
 .slide-modal-body {
