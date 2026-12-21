@@ -408,18 +408,11 @@ button {
 }
 
 /* --------------------------------------------------------------------------
-   学者首屏（Stanford / ETH 极简双栏，无嵌套卡片）
+   学术简介
    -------------------------------------------------------------------------- */
 
 .hero {
   padding: 64px 0 68px;
-}
-
-.hero-layout {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) 216px;
-  gap: 56px;
-  align-items: start;
 }
 
 .hero-name-line {
@@ -530,121 +523,6 @@ button {
   color: var(--ink);
   border-color: var(--ink-muted);
   background: var(--surface);
-}
-
-.hero-aside {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 16px;
-}
-
-.hero-character {
-  display: block;
-  width: 216px;
-  aspect-ratio: 2 / 3;
-  padding: 0;
-  overflow: hidden;
-  border: 1px solid var(--rule);
-  border-radius: 6px;
-  background: #ffffff;
-  cursor: zoom-in;
-  transition: border-color 0.18s ease;
-}
-
-.hero-character:hover {
-  border-color: var(--rule-strong);
-}
-
-.hero-character-img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center;
-}
-
-.hero-identity {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-}
-
-.hero-identity .portrait-wrap {
-  width: 72px;
-  flex: 0 0 auto;
-}
-
-.character-preview {
-  position: fixed;
-  max-width: min(92vw, 680px);
-  max-height: calc(100dvh - 40px);
-  padding: 16px;
-  overflow: hidden;
-  border: 1px solid var(--rule);
-  border-radius: 10px;
-  background: #ffffff;
-  box-shadow: var(--shadow-modal);
-}
-
-.character-preview::backdrop {
-  background: rgba(10, 14, 22, 0.66);
-}
-
-.character-preview-img {
-  display: block;
-  width: auto;
-  height: auto;
-  max-width: 100%;
-  max-height: calc(100dvh - 74px);
-  object-fit: contain;
-}
-
-.character-preview-close {
-  position: absolute;
-  top: 12px;
-  right: 12px;
-  color: #14181f;
-  background: rgba(255, 255, 255, 0.94);
-  border: 1px solid #e5e8ed;
-}
-
-body:has(.character-preview[open]) {
-  overflow: hidden;
-}
-
-.portrait-wrap {
-  margin: 0;
-  width: 188px;
-  aspect-ratio: 1 / 1;
-  border-radius: 6px;
-  overflow: hidden;
-  border: 1px solid var(--rule);
-  background: #ffffff;
-}
-
-.portrait-img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center top;
-}
-
-.thu-mark-wrap {
-  display: inline-flex;
-  align-items: center;
-  padding: 6px 10px;
-  border-radius: 6px;
-  background: #ffffff;
-  border: 1px solid var(--rule);
-}
-
-.thu-mark-img {
-  display: block;
-  height: 26px;
-  width: auto;
-  object-fit: contain;
 }
 
 /* --------------------------------------------------------------------------
@@ -2220,7 +2098,6 @@ html:lang(en) .edu-page::after { background: linear-gradient(90deg, var(--paper)
    -------------------------------------------------------------------------- */
 
 @media (max-width: 880px) {
-  .hero-layout,
   .journey-layout,
   .about-layout,
   .talks-grid,
@@ -2228,27 +2105,6 @@ html:lang(en) .edu-page::after { background: linear-gradient(90deg, var(--paper)
   .contact-layout {
     grid-template-columns: 1fr;
     gap: 32px;
-  }
-
-  .hero-aside {
-    order: -1;
-    flex-direction: row;
-    align-items: center;
-    gap: 24px;
-  }
-
-  .hero-character {
-    width: 156px;
-    flex: 0 0 auto;
-  }
-
-  .hero-identity {
-    flex-direction: column;
-    gap: 12px;
-  }
-
-  .hero-identity .portrait-wrap {
-    width: 88px;
   }
 
   .hero-meta-grid {
@@ -2278,18 +2134,6 @@ html:lang(en) .edu-page::after { background: linear-gradient(90deg, var(--paper)
 
   .hero {
     padding: 40px 0 48px;
-  }
-
-  .hero-aside {
-    justify-content: center;
-  }
-
-  .hero-character {
-    width: 140px;
-  }
-
-  .hero-identity .portrait-wrap {
-    width: 80px;
   }
 
   .site-nav {
