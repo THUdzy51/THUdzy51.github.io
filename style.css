@@ -407,59 +407,19 @@ button {
   padding: 4px 0 7px;
 }
 
-/* --------------------------------------------------------------------------
-   学术简介
-   -------------------------------------------------------------------------- */
-
+/* 开场后直接进入正文。保留原简介的跳转锚点，兼容中英文页面。 */
 .hero {
-  padding: 64px 0 68px;
+  height: 0 !important;
+  min-height: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  overflow: clip;
+  /* 抵消全局滚动留白，让跳转后的正文紧接导航栏。 */
+  scroll-margin-top: -28px;
 }
 
-.hero-name-line {
-  display: flex;
-  align-items: baseline;
-  flex-wrap: wrap;
-  gap: 14px;
-  margin-bottom: 10px;
-}
-
-.hero-name {
-  margin: 0;
-  font-size: clamp(2rem, 4vw, 2.65rem);
-  font-weight: 700;
-  letter-spacing: -0.035em;
-  line-height: 1.15;
-  color: var(--ink);
-}
-
-.hero-alt-name {
-  font-size: 17px;
-  font-weight: 400;
-  color: var(--ink-muted);
-  letter-spacing: -0.01em;
-}
-
-.hero-affiliation {
-  margin: 0 0 18px;
-  font-size: 15px;
-  color: var(--ink-secondary);
-  text-wrap: pretty;
-  word-break: keep-all;
-  overflow-wrap: anywhere;
-}
-
-.hero-headline {
-  margin: 0 0 22px;
-  font-size: 17px;
-  font-weight: 600;
-  line-height: 1.5;
-  color: var(--ink);
-  text-wrap: balance;
-}
-
-/* 中英文共用精简首屏，避免切换语言时动态样式重新显示重复内容。 */
-.hero-bio,
-.hero-meta-grid {
+.hero > * {
   display: none !important;
 }
 
@@ -474,14 +434,6 @@ button {
   font-size: 13.5px;
   color: var(--ink);
   line-height: 1.5;
-}
-
-.hero-links {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 10px;
-  font-size: 14px;
 }
 
 .inline-action {
@@ -2118,24 +2070,6 @@ html:lang(en) .edu-page::after { background: linear-gradient(90deg, var(--paper)
 
   .section {
     padding: 52px 0;
-  }
-
-  .hero {
-    padding: 40px 0 48px;
-  }
-
-  .hero-links {
-    font-size: clamp(13px, 4vw, 14px);
-  }
-
-  .hero-links .sep {
-    display: none;
-  }
-
-  .hero-links a[href^="mailto:"] {
-    flex-basis: 100%;
-    overflow-wrap: anywhere;
-    border-bottom: 0;
   }
 
   .site-nav {
