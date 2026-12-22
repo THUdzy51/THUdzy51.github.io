@@ -443,31 +443,24 @@ button {
   margin: 0 0 18px;
   font-size: 15px;
   color: var(--ink-secondary);
+  text-wrap: pretty;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
 }
 
 .hero-headline {
-  margin: 0 0 12px;
+  margin: 0 0 22px;
   font-size: 17px;
   font-weight: 600;
   line-height: 1.5;
   color: var(--ink);
+  text-wrap: balance;
 }
 
-.hero-bio {
-  margin: 0 0 24px;
-  max-width: 65ch;
-  font-size: 15px;
-  color: var(--ink-secondary);
-}
-
+/* 中英文共用精简首屏，避免切换语言时动态样式重新显示重复内容。 */
+.hero-bio,
 .hero-meta-grid {
-  margin: 0 0 24px;
-  padding: 16px 0;
-  border-top: 1px solid var(--rule);
-  border-bottom: 1px solid var(--rule);
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 18px;
+  display: none !important;
 }
 
 .now-item dt {
@@ -2107,11 +2100,6 @@ html:lang(en) .edu-page::after { background: linear-gradient(90deg, var(--paper)
     gap: 32px;
   }
 
-  .hero-meta-grid {
-    grid-template-columns: 1fr;
-    gap: 12px;
-  }
-
   .project-row,
   .output-item {
     grid-template-columns: 1fr;
@@ -2134,6 +2122,20 @@ html:lang(en) .edu-page::after { background: linear-gradient(90deg, var(--paper)
 
   .hero {
     padding: 40px 0 48px;
+  }
+
+  .hero-links {
+    font-size: clamp(13px, 4vw, 14px);
+  }
+
+  .hero-links .sep {
+    display: none;
+  }
+
+  .hero-links a[href^="mailto:"] {
+    flex-basis: 100%;
+    overflow-wrap: anywhere;
+    border-bottom: 0;
   }
 
   .site-nav {
